@@ -1,0 +1,2388 @@
+```html
+```html
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPD Public School | Website & Smart ERP Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            canvas: '#F4F7FE',
+            brand: { 50: '#EFF6FF', 100: '#DBEAFE', 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8' },
+            mint: { 50: '#F0FDFA', 100: '#CCFBF1', 500: '#14B8A6', 600: '#0D9488' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. PUBLIC SCHOOL WEBSITE VIEW                                           -->
+  <!-- ======================================================================= -->
+  <div id="public-view" class="min-h-screen flex flex-col">
+    <!-- Top Utility Bar -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 sm:px-8 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-500"></i> +91 98390-45210</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-mint-500"></i> info@spdpublicschool.edu.in</span>
+          <span class="hidden md:inline-flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i> CBSE Affiliated • Affiliation No. 2132984</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-action="open-login" data-role="student" class="hover:text-white transition">Student Login</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" data-action="open-login" data-role="teacher" class="hover:text-white transition">Teacher Login</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" data-action="open-login" data-role="admin" class="text-brand-400 font-semibold hover:text-brand-300 transition">Admin Login</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Main Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">SPD Public School</span>
+            <span class="block text-[11px] font-semibold text-brand-600 tracking-wider uppercase mt-1">Excellence • Discipline • Innovation</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <a href="#home" class="hover:text-brand-600 transition">Home</a>
+          <a href="#about" class="hover:text-brand-600 transition">About</a>
+          <a href="#academics" class="hover:text-brand-600 transition">Academics</a>
+          <a href="#facilities" class="hover:text-brand-600 transition">Facilities</a>
+          <a href="#notices" class="hover:text-brand-600 transition">Notice Board</a>
+          <a href="#admission" class="hover:text-brand-600 transition">Online Admission</a>
+          <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-action="open-login" data-role="admin"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-md shadow-brand-500/25 transition cursor-pointer">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>ERP Portal Login</span>
+          </button>
+          <button type="button" data-action="toggle-mobile-nav" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2">
+        <a href="#home" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Home</a>
+        <a href="#about" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">About</a>
+        <a href="#academics" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Academics</a>
+        <a href="#facilities" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Facilities</a>
+        <a href="#notices" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Notice Board</a>
+        <a href="#admission" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Online Admission</a>
+        <a href="#contact" data-action="close-mobile-nav" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Contact</a>
+      </div>
+    </header>
+
+    <!-- Live Notice Ticker -->
+    <div class="bg-brand-50 border-b border-brand-100 py-2 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center gap-3">
+        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-brand-500 text-white text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Latest
+        </span>
+        <div class="overflow-hidden flex-1">
+          <div id="public-ticker" class="animate-marquee text-xs sm:text-sm font-semibold text-brand-700 gap-10"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-brand-900 text-white py-16 sm:py-24 px-4 sm:px-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-mint-400">
+            <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+            Admissions Open for Academic Session 2026–27 (Nursery to Class XII)
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Shaping Bright Minds for <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-mint-400">Tomorrow’s World</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            SPD Public School blends holistic CBSE education, modern STEM &amp; Robotics labs, and a secure digital ERP portal connecting students, teachers, and administration in real time.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#admission" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-lg shadow-brand-500/30 transition">
+              <i data-lucide="file-pen-line" class="w-4 h-4"></i> Apply Online Now
+            </a>
+            <button type="button" data-action="open-login" data-role="student"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition cursor-pointer">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-mint-400"></i> Access School ERP
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+              <p class="text-xs text-slate-400 mt-0.5">CBSE Board Result</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-mint-400">45+</p>
+              <p class="text-xs text-slate-400 mt-0.5">Smart Classrooms</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-400">18:1</p>
+              <p class="text-xs text-slate-400 mt-0.5">Student-Teacher Ratio</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-mint-400">SPD Digital Campus</span>
+              <span class="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold">NEP 2020 Ready</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Unified Role-Based School ERP</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Log in securely with your school-issued Username &amp; Password to manage attendance, published report cards, notices, and admissions.
+            </p>
+            <div class="space-y-2.5 pt-1">
+              <button type="button" data-action="open-login" data-role="admin"
+                class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition text-left cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-brand-500/30 text-brand-300 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                  <div>
+                    <p class="text-sm font-bold text-white">Administrator Portal</p>
+                    <p class="text-xs text-slate-400">Admissions, User Credentials &amp; Analytics</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+              <button type="button" data-action="open-login" data-role="teacher"
+                class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition text-left cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-mint-500/30 text-mint-300 flex items-center justify-center"><i data-lucide="book-open-check" class="w-5 h-5"></i></div>
+                  <div>
+                    <p class="text-sm font-bold text-white">Faculty &amp; Teacher Portal</p>
+                    <p class="text-xs text-slate-400">Daily Attendance &amp; Report Card Publisher</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+              <button type="button" data-action="open-login" data-role="student"
+                class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition text-left cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500/30 text-amber-300 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+                  <div>
+                    <p class="text-sm font-bold text-white">Student &amp; Parent Portal</p>
+                    <p class="text-xs text-slate-400">Attendance, Published Marks &amp; Homework</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 sm:px-8 bg-white">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80"
+               onerror="this.src='https://placehold.co/800x520/EFF6FF/2563EB?text=SPD+Public+School+Campus'"
+               alt="SPD Public School Campus"
+               class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-lg border border-slate-100" />
+        </div>
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold uppercase tracking-wider">About Our Institution</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Nurturing Curiosity, Character &amp; Academic Rigor</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Located in Civil Lines, Prayagraj, SPD Public School is committed to value-based, future-ready education. Our experienced educators mentor each learner across academics, sports, leadership, and ethical citizenship.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="font-bold text-slate-900 text-sm">Holistic NEP 2020 Pedagogy</p>
+              <p class="text-xs text-slate-500 mt-1">Experiential projects, coding from Class VI, and continuous assessment.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="font-bold text-slate-900 text-sm">Safe &amp; Green Campus</p>
+              <p class="text-xs text-slate-500 mt-1">CCTV-monitored premises, GPS-enabled buses, and solar-powered labs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="py-16 px-4 sm:px-8 bg-canvas">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider">Academic Wings</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Structured CBSE Curriculum</h2>
+          <p class="text-sm text-slate-600 mt-2">Four progressive academic stages designed to build strong conceptual foundations.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="shapes" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-slate-900">Foundational Wing</h3>
+            <p class="text-xs font-semibold text-brand-600 mt-0.5">Nursery – Class II</p>
+            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Montessori play-way discovery, phonics, storytelling, and foundational numeracy.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-mint-50 text-mint-600 flex items-center justify-center mb-4"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-slate-900">Preparatory Wing</h3>
+            <p class="text-xs font-semibold text-mint-600 mt-0.5">Classes III – V</p>
+            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Bilingual fluency, environmental awareness, mental mathematics, and creative arts.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-slate-900">Middle Wing</h3>
+            <p class="text-xs font-semibold text-amber-600 mt-0.5">Classes VI – VIII</p>
+            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Hands-on science labs, robotics &amp; AI basics, Olympiad coaching, and public speaking.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="atom" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-slate-900">Senior Secondary</h3>
+            <p class="text-xs font-semibold text-indigo-600 mt-0.5">Classes IX – XII</p>
+            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Science (PCM/PCB), Commerce, and Humanities streams with JEE/NEET/CUET guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-16 px-4 sm:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint-50 text-mint-600 text-xs font-bold uppercase tracking-wider">Campus Infrastructure</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">World-Class Learning Facilities</h2>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-500 text-white flex items-center justify-center shrink-0"><i data-lucide="microscope" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-slate-900">Atal Tinkering &amp; Science Labs</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Separate Physics, Chemistry, Biology, and 3D-printing Robotics laboratories.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-mint-500 text-white flex items-center justify-center shrink-0"><i data-lucide="library" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-slate-900">Digital E-Library</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Over 18,000 volumes, national journals, and quiet reading zones.</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-slate-900">Indoor &amp; Outdoor Sports Complex</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">400m athletics track, basketball courts, cricket nets, and yoga arena.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Notice Board & Online Admission Section -->
+    <section id="notices" class="py-16 px-4 sm:px-8 bg-canvas">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8">
+        <!-- Notice Board Feed -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Circulars &amp; Updates</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">School Notice Board</h2>
+              </div>
+              <span class="w-10 h-10 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="bell-ring" class="w-5 h-5"></i></span>
+            </div>
+            <div id="public-notices-list" class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-6 pt-4 border-t border-slate-100">Notices are updated live from the SPD Administrative Console.</p>
+        </div>
+
+        <!-- Online Admission Application Form -->
+        <div id="admission" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-mint-600">Session 2026–27</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Online Admission Registration</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Submit your application below. Once approved by the Admin office, a Student Username &amp; Password will be allotted.</p>
+          </div>
+
+          <form id="public-admission-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Student Full Name *</label>
+                <input type="text" name="studentName" required placeholder="e.g. Aarav Verma"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Gender *</label>
+                <select name="gender" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="Boy">Boy</option>
+                  <option value="Girl">Girl</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Applying for Class *</label>
+                <select name="className" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="Nursery">Nursery</option>
+                  <option value="Class 1-A">Class 1-A</option>
+                  <option value="Class 5-A">Class 5-A</option>
+                  <option value="Class 8-A">Class 8-A</option>
+                  <option value="Class 9-A">Class 9-A</option>
+                  <option value="Class 10-A" selected>Class 10-A</option>
+                  <option value="Class 11-Science">Class 11-Science</option>
+                  <option value="Class 12-Science">Class 12-Science</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Parent / Guardian Name *</label>
+                <input type="text" name="parentName" required placeholder="e.g. Mr. Rajesh Verma"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Parent Mobile Number *</label>
+                <input type="tel" name="phone" required placeholder="e.g. 9839012345"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Previous School / City</label>
+                <input type="text" name="previousSchool" placeholder="e.g. St. Xavier's, Prayagraj"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-500/20 transition cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i> Submit Admission Application
+            </button>
+          </form>
+
+          <div id="admission-receipt" class="hidden mt-5 p-4 rounded-2xl bg-mint-50 border border-mint-200 text-mint-800 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 px-4 sm:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-extrabold text-lg mb-3">
+            <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+            SPD Public School
+          </div>
+          <p class="text-xs leading-relaxed">14-B Knowledge Park, Civil Lines, Prayagraj, Uttar Pradesh 211001. Affiliated to CBSE, New Delhi.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Quick Navigation</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#about" class="hover:text-white transition">About SPD School</a></li>
+            <li><a href="#academics" class="hover:text-white transition">Academic Curriculum</a></li>
+            <li><a href="#notices" class="hover:text-white transition">Notice Board</a></li>
+            <li><a href="#admission" class="hover:text-white transition">Online Admissions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">ERP Portal Access</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button type="button" data-action="open-login" data-role="admin" class="hover:text-brand-400 transition cursor-pointer">Admin Console Login</button></li>
+            <li><button type="button" data-action="open-login" data-role="teacher" class="hover:text-mint-400 transition cursor-pointer">Teacher Portal Login</button></li>
+            <li><button type="button" data-action="open-login" data-role="student" class="hover:text-amber-400 transition cursor-pointer">Student Portal Login</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Contact Office</h4>
+          <p class="text-xs">Phone: +91 98390-45210</p>
+          <p class="text-xs mt-1">Email: office@spdpublicschool.edu.in</p>
+          <p class="text-xs mt-1">Hours: Mon – Sat, 8:00 AM – 3:30 PM</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
+        <p>© 2026 SPD Public School. All rights reserved.</p>
+        <p>Powered by SPD Smart School ERP</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. EDUCO-STYLE ERP DASHBOARD VIEW                                       -->
+  <!-- ======================================================================= -->
+  <div id="erp-view" class="hidden min-h-screen bg-canvas flex">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="erp-sidebar-backdrop" data-action="close-erp-sidebar" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden no-print"></div>
+
+    <!-- Left Sidebar (#FFFFFF) -->
+    <aside id="erp-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 no-print">
+      <div class="p-5">
+        <div class="flex items-center justify-between mb-7">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-brand-500 text-white flex items-center justify-center shadow-md shadow-brand-500/25">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block font-extrabold text-base text-slate-900 leading-none">SPD ERP</span>
+              <span id="sidebar-role-badge" class="inline-block mt-1 px-2 py-0.5 rounded-md bg-brand-50 text-brand-600 text-[10px] font-bold uppercase tracking-wider">Admin</span>
+            </div>
+          </div>
+          <button type="button" data-action="close-erp-sidebar" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav id="erp-nav-list" class="space-y-1.5"></nav>
+      </div>
+
+      <div class="p-5 border-t border-slate-100 space-y-2">
+        <button type="button" data-action="back-to-website"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="globe" class="w-4 h-4 text-brand-500"></i> Back to Website
+        </button>
+        <button type="button" data-action="logout"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/70 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3">
+          <button type="button" data-action="open-erp-sidebar" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold text-slate-900">Welcome Back 👋</h1>
+            <p id="erp-header-sub" class="text-xs text-slate-500 hidden sm:block">SPD Public School Academic &amp; Administrative Console</p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="erp-global-search" placeholder="Search students, teachers, notices..."
+              class="w-full pl-10 pr-4 py-2 rounded-xl bg-canvas border border-slate-200/80 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" data-action="nav-tab" data-tab="notices" title="School Notices"
+            class="relative p-2.5 rounded-xl bg-canvas hover:bg-brand-50 text-slate-600 hover:text-brand-600 transition cursor-pointer">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="header-notice-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-500"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+            <div id="header-avatar" class="w-9 h-9 rounded-xl bg-brand-500 text-white font-bold text-xs flex items-center justify-center">AD</div>
+            <div class="hidden sm:block text-left">
+              <p id="header-user-name" class="text-xs font-bold text-slate-900 leading-tight">Admin</p>
+              <p id="header-user-role" class="text-[11px] text-slate-500">Principal</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic ERP Content Container -->
+      <main id="erp-main" class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 flex-1"></main>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 3. MODALS (LOGIN, APPROVE ADMISSION, EDIT/ADD USER, CONFIRM DELETE)     -->
+  <!-- ======================================================================= -->
+
+  <!-- Strict Password-Protected Login Modal (NO Demo Buttons, NO Credential Hints) -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+      <button type="button" data-action="close-login" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-brand-500 text-white flex items-center justify-center shadow-md shadow-brand-500/25">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">SPD ERP Portal Sign In</h3>
+          <p class="text-xs text-slate-500">Enter your authorized Username &amp; Password</p>
+        </div>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-canvas border border-slate-200/70 mb-5">
+        <button type="button" data-action="switch-login-role" data-role="admin" id="login-tab-admin"
+          class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-brand-500 text-white shadow-xs">Admin</button>
+        <button type="button" data-action="switch-login-role" data-role="teacher" id="login-tab-teacher"
+          class="py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">Teacher</button>
+        <button type="button" data-action="switch-login-role" data-role="student" id="login-tab-student"
+          class="py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">Student</button>
+      </div>
+
+      <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <span id="login-error-text">Invalid username or password.</span>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Username *</label>
+          <input type="text" id="login-username" required autocomplete="off" placeholder="Enter your username"
+            class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Password *</label>
+          <div class="relative">
+            <input type="password" id="login-password" required placeholder="Enter your password"
+              class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none" />
+            <button type="button" data-action="toggle-login-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Approve Admission & Allot Credentials -->
+  <div id="allot-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative my-8">
+      <button type="button" data-action="close-allot-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 class="text-xl font-extrabold text-slate-900">Approve Admission &amp; Allot Login ID</h3>
+      <p id="allot-subtitle" class="text-xs text-slate-500 mt-0.5 mb-4">Assign Roll Number, Username &amp; Password for the new student.</p>
+
+      <form id="allot-form" class="space-y-3.5">
+        <input type="hidden" id="allot-app-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Student Name *</label>
+            <input type="text" id="allot-name" required class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-sm font-semibold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Roll Number *</label>
+            <input type="text" id="allot-roll" required class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Class *</label>
+            <input type="text" id="allot-class" required class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-sm font-semibold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Gender *</label>
+            <select id="allot-gender" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-sm font-semibold outline-none">
+              <option value="Boy">Boy</option>
+              <option value="Girl">Girl</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Allotted Username *</label>
+            <input type="text" id="allot-username" required class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-brand-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Allotted Password *</label>
+            <input type="text" id="allot-password" required class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-mint-600 outline-none" />
+          </div>
+        </div>
+        <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          Note: New student accounts start with <strong>no published report cards</strong> until a teacher enters and publishes their marks.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="close-allot-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-md cursor-pointer">Activate Student Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Teacher or Student Account (Admin) -->
+  <div id="user-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative my-8">
+      <button type="button" data-action="close-user-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 id="user-modal-title" class="text-xl font-extrabold text-slate-900">Edit User Account</h3>
+      <p class="text-xs text-slate-500 mt-0.5 mb-4">Modify Full Name, Username, Password, Class/Subject &amp; ID.</p>
+
+      <form id="user-modal-form" class="space-y-3.5">
+        <input type="hidden" id="um-mode" />
+        <input type="hidden" id="um-id" />
+        <input type="hidden" id="um-role" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="um-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Username *</label>
+            <input type="text" id="um-username" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-brand-600 outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+            <input type="text" id="um-password" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-mint-600 outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label id="um-class-label" class="block text-xs font-bold text-slate-700 mb-1">Class / Subject *</label>
+            <input type="text" id="um-class" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-medium outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label id="um-roll-label" class="block text-xs font-bold text-slate-700 mb-1">Roll / Emp ID *</label>
+            <input type="text" id="um-roll" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Gender</label>
+            <select id="um-gender" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-medium outline-none focus:bg-white focus:ring-2 focus:ring-brand-500">
+              <option value="Boy">Boy / Male</option>
+              <option value="Girl">Girl / Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" data-action="close-user-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-md cursor-pointer">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Publish Notice -->
+  <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
+      <button type="button" data-action="close-notice-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 class="text-xl font-extrabold text-slate-900">Publish New School Notice</h3>
+      <p class="text-xs text-slate-500 mt-0.5 mb-4">Appears immediately on the Public Website &amp; ERP Notice Board.</p>
+      <form id="notice-modal-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Notice Title *</label>
+          <input type="text" id="nm-title" required placeholder="e.g. Annual Sports Day 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+          <select id="nm-category" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none">
+            <option value="Academic">Academic</option>
+            <option value="Examination">Examination</option>
+            <option value="Event">Event</option>
+            <option value="Holiday">Holiday</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Description *</label>
+          <textarea id="nm-body" rows="3" required placeholder="Enter circular details..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="close-notice-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-md cursor-pointer">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Permanent Deletion Confirmation -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Permanent Action</span>
+          <h3 id="del-title" class="text-lg font-extrabold text-slate-900">Confirm Deletion</h3>
+        </div>
+      </div>
+      <p id="del-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+        <button type="button" data-action="close-delete-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+        <button type="button" data-action="confirm-delete" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer">Yes, Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 4. COMPLETE SELF-CONTAINED APPLICATION SCRIPT                           -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'spd_erp_v5';
+
+      function refreshIcons() {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        } catch (err) {
+          // Safe fallback if icon library is unavailable
+        }
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const colors = {
+          success: 'bg-slate-900 text-white border-mint-500',
+          error: 'bg-rose-600 text-white border-rose-300',
+          info: 'bg-brand-600 text-white border-brand-300'
+        };
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border-l-4 text-xs sm:text-sm font-semibold transition-all ' + (colors[type] || colors.success);
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          setTimeout(function () { toast.remove(); }, 250);
+        }, 3200);
+      }
+
+      function copyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied to clipboard!', 'success');
+        } catch (e) {
+          showToast('Could not copy automatically.', 'error');
+        }
+      }
+
+      function getDefaultDB() {
+        return {
+          admin: {
+            id: 'ADM-01',
+            name: 'Dr. R.K. Sharma',
+            designation: 'Principal & Super Admin',
+            username: 'admin_spd',
+            password: 'SPD@Admin2026'
+          },
+          teachers: [
+            { id: 'TCH-101', empId: 'EMP-101', name: 'Mrs. Sunita Mishra', username: 'sunita.spd', password: 'Teach@101', subject: 'Class 10-A (Science)', gender: 'Girl' },
+            { id: 'TCH-102', empId: 'EMP-102', name: 'Mr. Vikram Singh', username: 'vikram.spd', password: 'Teach@102', subject: 'Class 10-A (Mathematics)', gender: 'Boy' },
+            { id: 'TCH-103', empId: 'EMP-103', name: 'Mrs. Neha Kapoor', username: 'neha.spd', password: 'Teach@103', subject: 'Class 12-Science (English)', gender: 'Girl' }
+          ],
+          students: [
+            {
+              id: 'STU-101', rollNo: '101', name: 'Aarav Sharma', username: 'aarav.101', password: 'Stud@101',
+              className: 'Class 10-A', gender: 'Boy', attendancePct: 94, feeStatus: 'Paid', feeAmount: 18500,
+              attendanceLog: [
+                { date: '2026-12-11', status: 'Present' },
+                { date: '2026-12-10', status: 'Present' },
+                { date: '2026-12-09', status: 'Present' }
+              ],
+              reportCards: {
+                'Half-Yearly': {
+                  published: true,
+                  publishedDate: '05 Dec 2026',
+                  remarks: 'Consistent academic excellence and active participation in STEM lab.',
+                  subjects: [
+                    { name: 'English Core', theory: 74, practical: 18 },
+                    { name: 'Hindi Course-A', theory: 71, practical: 19 },
+                    { name: 'Mathematics', theory: 77, practical: 19 },
+                    { name: 'Science', theory: 75, practical: 18 },
+                    { name: 'Social Science', theory: 72, practical: 18 }
+                  ]
+                }
+              }
+            },
+            {
+              id: 'STU-102', rollNo: '102', name: 'Ananya Tiwari', username: 'ananya.102', password: 'Stud@102',
+              className: 'Class 10-A', gender: 'Girl', attendancePct: 97, feeStatus: 'Paid', feeAmount: 18500,
+              attendanceLog: [
+                { date: '2026-12-11', status: 'Present' },
+                { date: '2026-12-10', status: 'Present' }
+              ],
+              reportCards: {
+                'Half-Yearly': {
+                  published: true,
+                  publishedDate: '05 Dec 2026',
+                  remarks: 'Outstanding performance across all subjects. Keep it up!',
+                  subjects: [
+                    { name: 'English Core', theory: 78, practical: 19 },
+                    { name: 'Hindi Course-A', theory: 75, practical: 20 },
+                    { name: 'Mathematics', theory: 76, practical: 20 },
+                    { name: 'Science', theory: 77, practical: 19 },
+                    { name: 'Social Science', theory: 76, practical: 19 }
+                  ]
+                }
+              }
+            },
+            {
+              id: 'STU-103', rollNo: '103', name: 'Rohan Gupta', username: 'rohan.103', password: 'Stud@103',
+              className: 'Class 10-A', gender: 'Boy', attendancePct: 88, feeStatus: 'Pending', feeAmount: 18500,
+              attendanceLog: [
+                { date: '2026-12-11', status: 'Late' },
+                { date: '2026-12-10', status: 'Absent' }
+              ],
+              reportCards: {}
+            },
+            {
+              id: 'STU-104', rollNo: '104', name: 'Priya Patel', username: 'priya.104', password: 'Stud@104',
+              className: 'Class 10-A', gender: 'Girl', attendancePct: 95, feeStatus: 'Paid', feeAmount: 18500,
+              attendanceLog: [{ date: '2026-12-11', status: 'Present' }],
+              reportCards: {}
+            },
+            {
+              id: 'STU-105', rollNo: '105', name: 'Kabir Verma', username: 'kabir.105', password: 'Stud@105',
+              className: 'Class 12-Science', gender: 'Boy', attendancePct: 91, feeStatus: 'Paid', feeAmount: 22000,
+              attendanceLog: [{ date: '2026-12-11', status: 'Present' }],
+              reportCards: {}
+            },
+            {
+              id: 'STU-106', rollNo: '106', name: 'Diya Srivastava', username: 'diya.106', password: 'Stud@106',
+              className: 'Class 9-A', gender: 'Girl', attendancePct: 96, feeStatus: 'Paid', feeAmount: 17000,
+              attendanceLog: [{ date: '2026-12-11', status: 'Present' }],
+              reportCards: {}
+            }
+          ],
+          admissions: [
+            {
+              id: 'APP-2026-01', studentName: 'Ishaan Pandey', gender: 'Boy', className: 'Class 10-A',
+              parentName: 'Mr. Alok Pandey', phone: '9839077412', previousSchool: 'DPS Prayagraj',
+              date: '10 Dec 2026', status: 'Pending'
+            },
+            {
+              id: 'APP-2026-02', studentName: 'Meera Joshi', gender: 'Girl', className: 'Class 9-A',
+              parentName: 'Mrs. Kavita Joshi', phone: '9415022398', previousSchool: 'St. Mary Convent',
+              date: '11 Dec 2026', status: 'Pending'
+            }
+          ],
+          notices: [
+            {
+              id: 'NTC-1', title: 'School Annual Sports Day Celebration 2026', category: 'Event',
+              date: '18 Dec 2026', views: '1.4k',
+              body: 'All students from Nursery to Class XII will participate in track and field events at the Main Sports Ground.'
+            },
+            {
+              id: 'NTC-2', title: 'Winter Vacation & Pre-Board Examination Schedule', category: 'Examination',
+              date: '11 Dec 2026', views: '2.1k',
+              body: 'Class X and XII Pre-Board exams commence from 16 Dec 2026. Reporting time is 8:15 AM sharp.'
+            },
+            {
+              id: 'NTC-3', title: 'Parent-Teacher Meeting (Half-Yearly Results)', category: 'Academic',
+              date: '06 Dec 2026', views: '1.8k',
+              body: 'Parents are invited to review published Half-Yearly progress reports with class teachers between 9:00 AM and 1:00 PM.'
+            }
+          ],
+          homework: [
+            { id: 'HW-1', className: 'Class 10-A', subject: 'Science', title: 'Complete NCERT Chapter 6 Life Processes diagrams & Q/A', dueDate: '14 Dec 2026', teacher: 'Mrs. Sunita Mishra' },
+            { id: 'HW-2', className: 'Class 10-A', subject: 'Mathematics', title: 'Solve Exercise 8.4 Trigonometry identities (Q1 to Q10)', dueDate: '15 Dec 2026', teacher: 'Mr. Vikram Singh' }
+          ],
+          timetable: [
+            { period: '08:30 - 09:15', mon: 'Mathematics', tue: 'Science', wed: 'English', thu: 'Mathematics', fri: 'Social Science' },
+            { period: '09:15 - 10:00', mon: 'Science', tue: 'English', wed: 'Mathematics', thu: 'Hindi', fri: 'Science' },
+            { period: '10:15 - 11:00', mon: 'English', tue: 'Social Science', wed: 'Computer / AI', thu: 'Science', fri: 'Mathematics' },
+            { period: '11:00 - 11:45', mon: 'Hindi', tue: 'Mathematics', wed: 'Social Science', thu: 'English', fri: 'STEM Lab' }
+          ],
+          events: [
+            { day: 5, title: 'Half-Yearly Result Release', time: '10:00 AM • ERP Portal' },
+            { day: 16, title: 'Pre-Board Examinations Begin', time: '08:30 AM • Exam Block' },
+            { day: 18, title: 'Annual Sports Day 2026', time: '09:00 AM • Main Ground' },
+            { day: 25, title: 'Winter Break Begins', time: 'All Classes' }
+          ]
+        };
+      }
+
+      // Memory-backed safe storage wrapper
+      const SafeStore = (function () {
+        let memDB = null;
+        return {
+          load: function () {
+            if (memDB) return memDB;
+            try {
+              const raw = window.localStorage.getItem(STORAGE_KEY);
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.admin && Array.isArray(parsed.students)) {
+                  memDB = parsed;
+                  return memDB;
+                }
+              }
+            } catch (e) {
+              // Storage blocked or unavailable; use memory fallback
+            }
+            memDB = getDefaultDB();
+            this.save(memDB);
+            return memDB;
+          },
+          save: function (db) {
+            memDB = db;
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (e) {
+              // Ignore quota/sandbox errors
+            }
+          }
+        };
+      })();
+
+      // Runtime UI State
+      const state = {
+        session: null, // { role: 'admin'|'teacher'|'student', userId: '...' }
+        loginRole: 'admin',
+        activeTab: 'dashboard',
+        searchQuery: '',
+        attChartWeek: 'this',
+        attChartClass: 'Class 10-A',
+        selectedCalDay: 18,
+        userFilter: 'all',
+        revealedPw: {},
+        attDate: '2026-12-11',
+        attClass: 'Class 10-A',
+        draftAtt: {},
+        rcStudentId: 'STU-101',
+        rcTerm: 'Half-Yearly',
+        studentTerm: 'Half-Yearly',
+        pendingDelete: null
+      };
+
+      function calculateGrade(score) {
+        if (score >= 91) return 'A1';
+        if (score >= 81) return 'A2';
+        if (score >= 71) return 'B1';
+        if (score >= 61) return 'B2';
+        if (score >= 51) return 'C1';
+        if (score >= 41) return 'C2';
+        if (score >= 33) return 'D';
+        return 'E';
+      }
+
+      // =====================================================================
+      // PUBLIC VIEW RENDERING
+      // =====================================================================
+      function renderPublicNotices() {
+        const db = SafeStore.load();
+        const ticker = document.getElementById('public-ticker');
+        const list = document.getElementById('public-notices-list');
+        if (ticker) {
+          const items = db.notices.map(function (n) {
+            return '<span>📢 ' + esc(n.title) + ' (' + esc(n.date) + ')</span>';
+          }).join('');
+          ticker.innerHTML = items + items;
+        }
+        if (list) {
+          list.innerHTML = db.notices.map(function (n) {
+            return (
+              '<div class="p-4 rounded-2xl bg-canvas border border-slate-200/70 space-y-1.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold uppercase">' + esc(n.category) + '</span>' +
+                  '<span class="text-[11px] font-semibold text-slate-400">' + esc(n.date) + '</span>' +
+                '</div>' +
+                '<h4 class="font-bold text-sm text-slate-900">' + esc(n.title) + '</h4>' +
+                '<p class="text-xs text-slate-600 leading-relaxed">' + esc(n.body) + '</p>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        refreshIcons();
+      }
+
+      // =====================================================================
+      // LOGIN & AUTHENTICATION
+      // =====================================================================
+      function openLoginModal(role) {
+        switchLoginRole(role || 'admin');
+        const modal = document.getElementById('login-modal');
+        const errBox = document.getElementById('login-error-box');
+        const form = document.getElementById('login-form');
+        if (errBox) errBox.classList.add('hidden');
+        if (form) form.reset();
+        if (modal) modal.classList.remove('hidden');
+        const inp = document.getElementById('login-username');
+        if (inp) setTimeout(function () { inp.focus(); }, 50);
+        refreshIcons();
+      }
+
+      function closeLoginModal() {
+        const modal = document.getElementById('login-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function switchLoginRole(role) {
+        state.loginRole = role;
+        ['admin', 'teacher', 'student'].forEach(function (r) {
+          const tab = document.getElementById('login-tab-' + r);
+          if (!tab) return;
+          tab.className = r === role
+            ? 'py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-brand-500 text-white shadow-xs'
+            : 'py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        });
+        const errBox = document.getElementById('login-error-box');
+        if (errBox) errBox.classList.add('hidden');
+      }
+
+      function handleLoginSubmit(e) {
+        e.preventDefault();
+        const db = SafeStore.load();
+        const uInput = (document.getElementById('login-username').value || '').trim().toLowerCase();
+        const pInput = document.getElementById('login-password').value || '';
+        const errBox = document.getElementById('login-error-box');
+        const errText = document.getElementById('login-error-text');
+
+        let matched = null;
+        if (state.loginRole === 'admin') {
+          if (db.admin.username.trim().toLowerCase() === uInput && db.admin.password === pInput) {
+            matched = { role: 'admin', userId: db.admin.id };
+          }
+        } else if (state.loginRole === 'teacher') {
+          const t = db.teachers.find(function (item) {
+            return item.username.trim().toLowerCase() === uInput && item.password === pInput;
+          });
+          if (t) matched = { role: 'teacher', userId: t.id };
+        } else if (state.loginRole === 'student') {
+          const s = db.students.find(function (item) {
+            return item.username.trim().toLowerCase() === uInput && item.password === pInput;
+          });
+          if (s) matched = { role: 'student', userId: s.id };
+        }
+
+        if (!matched) {
+          if (errText) {
+            errText.textContent = 'Invalid ' + state.loginRole.toUpperCase() + ' username or password. Please verify your credentials.';
+          }
+          if (errBox) errBox.classList.remove('hidden');
+          refreshIcons();
+          return;
+        }
+
+        state.session = matched;
+        state.activeTab = 'dashboard';
+        state.searchQuery = '';
+        const searchInp = document.getElementById('erp-global-search');
+        if (searchInp) searchInp.value = '';
+
+        closeLoginModal();
+        document.getElementById('public-view').classList.add('hidden');
+        document.getElementById('erp-view').classList.remove('hidden');
+        renderErpApp();
+        showToast('Signed in successfully!', 'success');
+      }
+
+      function getCurrentUser(db) {
+        if (!state.session) return null;
+        if (state.session.role === 'admin') return db.admin;
+        if (state.session.role === 'teacher') {
+          return db.teachers.find(function (t) { return t.id === state.session.userId; }) || null;
+        }
+        return db.students.find(function (s) { return s.id === state.session.userId; }) || null;
+      }
+
+      // =====================================================================
+      // ERP SHELL & NAVIGATION
+      // =====================================================================
+      function renderErpApp() {
+        const db = SafeStore.load();
+        const user = getCurrentUser(db);
+        if (!user) {
+          state.session = null;
+          document.getElementById('erp-view').classList.add('hidden');
+          document.getElementById('public-view').classList.remove('hidden');
+          return;
+        }
+
+        const role = state.session.role;
+        const badge = document.getElementById('sidebar-role-badge');
+        const avatar = document.getElementById('header-avatar');
+        const hName = document.getElementById('header-user-name');
+        const hRole = document.getElementById('header-user-role');
+
+        if (badge) badge.textContent = role.toUpperCase() + ' PORTAL';
+        if (hName) hName.textContent = user.name;
+        if (hRole) {
+          hRole.textContent = role === 'admin' ? user.designation : (role === 'teacher' ? user.subject : user.className + ' • Roll #' + user.rollNo);
+        }
+        if (avatar) {
+          const parts = user.name.trim().split(/\s+/);
+          avatar.textContent = ((parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '')).toUpperCase() || 'SP';
+        }
+
+        const navConfigs = {
+          admin: [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+            { id: 'admissions', label: 'Admissions & IDs', icon: 'user-plus', count: db.admissions.filter(function (a) { return a.status === 'Pending'; }).length },
+            { id: 'users', label: 'Users & Settings', icon: 'users-cog' },
+            { id: 'notices', label: 'Notice Board', icon: 'megaphone' }
+          ],
+          teacher: [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+            { id: 'attendance', label: 'Take Attendance', icon: 'clipboard-check' },
+            { id: 'reportcards', label: 'Edit Report Card', icon: 'file-pen-line' },
+            { id: 'homework', label: 'Homework', icon: 'book-open' },
+            { id: 'notices', label: 'Notice Board', icon: 'megaphone' }
+          ],
+          student: [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+            { id: 'reportcards', label: 'Report Card', icon: 'award' },
+            { id: 'homework', label: 'Homework & Timetable', icon: 'calendar-clock' },
+            { id: 'notices', label: 'Notice Board', icon: 'megaphone' }
+          ]
+        };
+
+        const navItems = navConfigs[role] || navConfigs.admin;
+        const navEl = document.getElementById('erp-nav-list');
+        if (navEl) {
+          navEl.innerHTML = navItems.map(function (item) {
+            const active = state.activeTab === item.id;
+            const cls = active
+              ? 'bg-brand-500 text-white shadow-md shadow-brand-500/20'
+              : 'text-slate-600 hover:bg-canvas hover:text-slate-900';
+            const pill = item.count > 0
+              ? '<span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (active ? 'bg-white text-brand-600' : 'bg-amber-100 text-amber-700') + '">' + item.count + '</span>'
+              : '';
+            return (
+              '<button type="button" data-action="nav-tab" data-tab="' + item.id + '" ' +
+                'class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ' + cls + '">' +
+                '<i data-lucide="' + item.icon + '" class="w-4 h-4 shrink-0"></i>' +
+                '<span>' + esc(item.label) + '</span>' +
+                pill +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        const mainEl = document.getElementById('erp-main');
+        if (mainEl) {
+          if (role === 'admin') {
+            if (state.activeTab === 'admissions') mainEl.innerHTML = renderAdminAdmissions(db);
+            else if (state.activeTab === 'users') mainEl.innerHTML = renderAdminUsersSettings(db);
+            else if (state.activeTab === 'notices') mainEl.innerHTML = renderNoticeManager(db, true);
+            else mainEl.innerHTML = renderAdminDashboard(db);
+          } else if (role === 'teacher') {
+            if (state.activeTab === 'attendance') mainEl.innerHTML = renderTeacherAttendance(db);
+            else if (state.activeTab === 'reportcards') mainEl.innerHTML = renderTeacherReportCardEditor(db);
+            else if (state.activeTab === 'homework') mainEl.innerHTML = renderHomeworkView(db, true);
+            else if (state.activeTab === 'notices') mainEl.innerHTML = renderNoticeManager(db, false);
+            else mainEl.innerHTML = renderTeacherDashboard(db, user);
+          } else {
+            if (state.activeTab === 'reportcards') mainEl.innerHTML = renderStudentReportCardView(db, user);
+            else if (state.activeTab === 'homework') mainEl.innerHTML = renderStudentAcademicsView(db, user);
+            else if (state.activeTab === 'notices') mainEl.innerHTML = renderNoticeManager(db, false);
+            else mainEl.innerHTML = renderStudentDashboard(db, user);
+          }
+        }
+
+        refreshIcons();
+      }
+
+      // =====================================================================
+      // EDUCO-STYLE WIDGETS (DONUT CHART, BAR CHART, CALENDAR, NOTICES)
+      // =====================================================================
+      function renderGenderDonut(students) {
+        const total = students.length;
+        const boys = students.filter(function (s) { return s.gender === 'Boy'; }).length;
+        const girls = students.filter(function (s) { return s.gender === 'Girl'; }).length;
+        const r = 64;
+        const circ = 2 * Math.PI * r;
+        const boyDash = total > 0 ? (boys / total) * circ : 0;
+        const girlDash = total > 0 ? (girls / total) * circ : 0;
+
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 flex flex-col justify-between h-full">' +
+            '<div class="flex items-center justify-between">' +
+              '<h3 class="text-base font-extrabold text-slate-900">Total Students by Gender</h3>' +
+              '<span class="text-xs font-semibold text-slate-400">Active Roll</span>' +
+            '</div>' +
+            '<div class="relative w-44 h-44 mx-auto my-4 flex items-center justify-center">' +
+              '<svg viewBox="0 0 160 160" class="w-44 h-44 -rotate-90">' +
+                '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#EFF6FF" stroke-width="18"></circle>' +
+                '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#3B82F6" stroke-width="18" stroke-dasharray="' + boyDash + ' ' + circ + '" stroke-linecap="round"></circle>' +
+                '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#14B8A6" stroke-width="18" stroke-dasharray="' + girlDash + ' ' + circ + '" stroke-dashoffset="-' + boyDash + '" stroke-linecap="round"></circle>' +
+              '</svg>' +
+              '<div class="absolute inset-0 flex flex-col items-center justify-center">' +
+                '<span class="text-3xl font-extrabold text-slate-900">' + total + '</span>' +
+                '<span class="text-[11px] font-semibold text-slate-400">Students</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 text-xs font-bold">' +
+              '<div class="flex items-center justify-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Boys: ' + boys + '</div>' +
+              '<div class="flex items-center justify-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-mint-500"></span> Girls: ' + girls + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAttendanceBarChart(db) {
+        const classes = ['Class 10-A', 'Class 12-Science', 'Class 9-A'];
+        const clsStudents = db.students.filter(function (s) { return s.className === state.attChartClass; });
+        const baseCount = Math.max(clsStudents.length, 4);
+        const days = state.attChartWeek === 'this'
+          ? [{ d: 'Mon', p: 0.92 }, { d: 'Tue', p: 0.86 }, { d: 'Wed', p: 0.90 }, { d: 'Thu', p: 0.80 }, { d: 'Fri', p: 0.88 }, { d: 'Sat', p: 0.95 }]
+          : [{ d: 'Mon', p: 0.85 }, { d: 'Tue', p: 0.89 }, { d: 'Wed', p: 0.84 }, { d: 'Thu', p: 0.91 }, { d: 'Fri', p: 0.82 }, { d: 'Sat', p: 0.90 }];
+
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 flex flex-col justify-between h-full">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">' +
+              '<div>' +
+                '<h3 class="text-base font-extrabold text-slate-900">Attendance Analytics</h3>' +
+                '<div class="flex items-center gap-4 mt-1 text-xs font-semibold">' +
+                  '<span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Total Present</span>' +
+                  '<span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-mint-500"></span> Total Absent</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<select id="chart-week-select" class="px-3 py-1.5 rounded-xl bg-canvas border border-slate-200 text-xs font-bold text-slate-700 outline-none">' +
+                  '<option value="this"' + (state.attChartWeek === 'this' ? ' selected' : '') + '>This Week</option>' +
+                  '<option value="last"' + (state.attChartWeek === 'last' ? ' selected' : '') + '>Last Week</option>' +
+                '</select>' +
+                '<select id="chart-class-select" class="px-3 py-1.5 rounded-xl bg-canvas border border-slate-200 text-xs font-bold text-slate-700 outline-none">' +
+                  classes.map(function (c) {
+                    return '<option value="' + esc(c) + '"' + (state.attChartClass === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-6 gap-3 items-end h-44 pt-4 px-2 border-b border-slate-100">' +
+              days.map(function (item) {
+                const pPct = Math.round(item.p * 100);
+                const aPct = Math.max(8, 100 - pPct);
+                const pNum = Math.round(item.p * baseCount);
+                const aNum = Math.max(0, baseCount - pNum);
+                return (
+                  '<div class="flex flex-col items-center h-full justify-end">' +
+                    '<div class="flex items-end gap-1.5 h-36 w-full justify-center">' +
+                      '<div title="Present: ' + pNum + '" style="height:' + pPct + '%" class="w-3 sm:w-3.5 rounded-t-full bg-brand-500 transition-all"></div>' +
+                      '<div title="Absent: ' + aNum + '" style="height:' + aPct + '%" class="w-3 sm:w-3.5 rounded-t-full bg-mint-500 transition-all"></div>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+            '<div class="grid grid-cols-6 gap-3 pt-2.5 text-center text-xs font-bold text-slate-400">' +
+              days.map(function (item) { return '<span>' + item.d + '</span>'; }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderCalendarWidget(db) {
+        const evDays = {};
+        db.events.forEach(function (ev) { evDays[ev.day] = ev; });
+        const activeEv = evDays[state.selectedCalDay] || null;
+        let cells = '<span></span>';
+        for (let d = 1; d <= 31; d++) {
+          const isSel = state.selectedCalDay === d;
+          const hasEv = Boolean(evDays[d]);
+          const cls = isSel
+            ? 'bg-brand-500 text-white shadow-sm'
+            : (hasEv ? 'bg-mint-50 text-mint-700 hover:bg-mint-100' : 'text-slate-700 hover:bg-canvas');
+          cells += '<button type="button" data-action="select-cal-day" data-day="' + d + '" class="h-8 w-8 mx-auto rounded-full font-bold text-xs transition flex items-center justify-center cursor-pointer ' + cls + '">' + d + '</button>';
+        }
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 flex flex-col justify-between h-full">' +
+            '<div>' +
+              '<div class="flex items-center justify-between mb-4">' +
+                '<h3 class="text-base font-extrabold text-slate-900">Event Calendar</h3>' +
+                '<span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold">Dec 2026</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-2">' +
+                '<span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-7 gap-1 text-center">' + cells + '</div>' +
+            '</div>' +
+            '<div class="mt-4 pt-3 border-t border-slate-100">' +
+              (activeEv
+                ? '<div class="p-3 rounded-2xl bg-brand-50 border border-brand-100"><p class="text-[10px] font-bold uppercase text-brand-600">' + state.selectedCalDay + ' Dec 2026</p><p class="text-xs font-bold text-slate-900">' + esc(activeEv.title) + '</p><p class="text-[11px] text-slate-500">' + esc(activeEv.time) + '</p></div>'
+                : '<p class="text-xs text-slate-400 text-center">Regular school schedule on ' + state.selectedCalDay + ' Dec 2026.</p>') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderNoticeManager(db, canManage) {
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100">' +
+            '<div class="flex items-center justify-between mb-4">' +
+              '<div>' +
+                '<h3 class="text-base font-extrabold text-slate-900">Notice Board</h3>' +
+                '<p class="text-xs text-slate-400">Official circulars &amp; announcements</p>' +
+              '</div>' +
+              (canManage
+                ? '<button type="button" data-action="open-notice-modal" title="Publish Notice" class="w-9 h-9 rounded-xl bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center shadow-md cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i></button>'
+                : '') +
+            '</div>' +
+            '<div class="space-y-3">' +
+              db.notices.map(function (n) {
+                return (
+                  '<div class="p-3.5 rounded-2xl bg-canvas border border-slate-100 flex items-center justify-between gap-3">' +
+                    '<div class="min-w-0">' +
+                      '<div class="flex items-center gap-2">' +
+                        '<span class="px-2 py-0.5 rounded-md bg-brand-100 text-brand-700 text-[10px] font-bold uppercase">' + esc(n.category) + '</span>' +
+                        '<span class="text-[11px] font-semibold text-slate-400">' + esc(n.date) + '</span>' +
+                      '</div>' +
+                      '<p class="font-bold text-xs sm:text-sm text-slate-900 mt-1">' + esc(n.title) + '</p>' +
+                      '<p class="text-xs text-slate-500 mt-0.5">' + esc(n.body) + '</p>' +
+                    '</div>' +
+                    (canManage
+                      ? '<button type="button" data-action="delete-notice" data-id="' + esc(n.id) + '" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>'
+                      : '') +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      // =====================================================================
+      // ADMIN VIEWS
+      // =====================================================================
+      function renderAdminDashboard(db) {
+        const pendingAdm = db.admissions.filter(function (a) { return a.status === 'Pending'; }).length;
+        const feesCollected = db.students.reduce(function (acc, s) {
+          return acc + (s.feeStatus === 'Paid' ? (s.feeAmount || 18500) : 0);
+        }, 0);
+
+        return (
+          '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">' +
+            '<div data-action="nav-tab" data-tab="users" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-brand-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Total Students</p><p class="text-2xl font-extrabold text-slate-900">' + db.students.length + '</p></div>' +
+            '</div>' +
+            '<div data-action="nav-tab" data-tab="users" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-mint-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-mint-50 text-mint-500 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Total Teachers</p><p class="text-2xl font-extrabold text-slate-900">' + db.teachers.length + '</p></div>' +
+            '</div>' +
+            '<div data-action="nav-tab" data-tab="admissions" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-amber-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center"><i data-lucide="user-plus" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Pending Admissions</p><p class="text-2xl font-extrabold text-slate-900">' + pendingAdm + '</p></div>' +
+            '</div>' +
+            '<div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center"><i data-lucide="indian-rupee" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Fee Collected</p><p class="text-2xl font-extrabold text-slate-900">₹' + feesCollected.toLocaleString('en-IN') + '</p></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid lg:grid-cols-12 gap-6">' +
+            '<div class="lg:col-span-5">' + renderGenderDonut(db.students) + '</div>' +
+            '<div class="lg:col-span-7">' + renderAttendanceBarChart(db) + '</div>' +
+          '</div>' +
+          '<div class="grid lg:grid-cols-12 gap-6">' +
+            '<div class="lg:col-span-7">' + renderNoticeManager(db, true) + '</div>' +
+            '<div class="lg:col-span-5">' + renderCalendarWidget(db) + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAdminAdmissions(db) {
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 space-y-5">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div>' +
+                '<h2 class="text-xl font-extrabold text-slate-900">Online Admission Applications</h2>' +
+                '<p class="text-xs text-slate-500">Approve applications and allot Roll Number, Username &amp; Password. Results stay unpublished until a teacher releases marks.</p>' +
+              '</div>' +
+              '<button type="button" data-action="open-add-user" data-role="student" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm cursor-pointer self-start">+ Direct Student Admission</button>' +
+            '</div>' +
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left border-collapse text-sm">' +
+                '<thead><tr class="border-b border-slate-100 text-[11px] font-bold uppercase text-slate-400">' +
+                  '<th class="py-3 pr-3">Applicant</th><th class="py-3 px-3">Class &amp; Guardian</th><th class="py-3 px-3">Status / Allotted Credentials</th><th class="py-3 pl-3 text-right">Actions</th>' +
+                '</tr></thead>' +
+                '<tbody class="divide-y divide-slate-100">' +
+                  (db.admissions.length === 0
+                    ? '<tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">No admission applications available.</td></tr>'
+                    : db.admissions.map(function (app) {
+                        const c = app.allotted;
+                        return (
+                          '<tr class="hover:bg-canvas/50">' +
+                            '<td class="py-3.5 pr-3"><p class="font-bold text-slate-900">' + esc(app.studentName) + '</p><p class="text-[11px] text-slate-400">' + esc(app.id) + ' • ' + esc(app.date) + '</p></td>' +
+                            '<td class="py-3.5 px-3"><span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-600 text-xs font-bold">' + esc(app.className) + '</span><p class="text-xs text-slate-500 mt-1">' + esc(app.parentName) + ' • ' + esc(app.phone) + '</p></td>' +
+                            '<td class="py-3.5 px-3">' +
+                              '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + (app.status === 'Approved' ? 'bg-mint-50 text-mint-700' : 'bg-amber-50 text-amber-700') + '">' + esc(app.status) + '</span>' +
+                              (c ? '<div class="mt-1.5 p-2 rounded-xl bg-canvas border border-slate-200/70 text-[11px] font-mono">User: <strong>' + esc(c.username) + '</strong> | Pass: <strong class="text-mint-600">' + esc(c.password) + '</strong> (Roll #' + esc(c.rollNo) + ')</div>' : '') +
+                            '</td>' +
+                            '<td class="py-3.5 pl-3 text-right whitespace-nowrap space-x-1.5">' +
+                              (app.status === 'Pending'
+                                ? '<button type="button" data-action="open-allot-modal" data-id="' + esc(app.id) + '" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold cursor-pointer">Approve &amp; Allot ID</button>'
+                                : (c ? '<button type="button" data-action="copy-creds" data-text="SPD School Login - Name: ' + esc(app.studentName) + ' | Username: ' + esc(c.username) + ' | Password: ' + esc(c.password) + '" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">Copy Login</button>' : '')) +
+                              '<button type="button" data-action="prompt-delete-admission" data-id="' + esc(app.id) + '" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i></button>' +
+                            '</td>' +
+                          '</tr>'
+                        );
+                      }).join('')) +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAdminUsersSettings(db) {
+        const q = state.searchQuery;
+        const rows = [];
+        if (state.userFilter === 'all' || state.userFilter === 'teacher') {
+          db.teachers.forEach(function (t) {
+            rows.push({
+              id: t.id, role: 'teacher', name: t.name, username: t.username, password: t.password,
+              classOrSub: t.subject, rollOrEmp: t.empId, gender: t.gender || 'Boy'
+            });
+          });
+        }
+        if (state.userFilter === 'all' || state.userFilter === 'student') {
+          db.students.forEach(function (s) {
+            rows.push({
+              id: s.id, role: 'student', name: s.name, username: s.username, password: s.password,
+              classOrSub: s.className, rollOrEmp: s.rollNo, gender: s.gender || 'Boy'
+            });
+          });
+        }
+        const filtered = rows.filter(function (r) {
+          if (!q) return true;
+          return r.name.toLowerCase().includes(q) || r.username.toLowerCase().includes(q) ||
+                 r.classOrSub.toLowerCase().includes(q) || String(r.rollOrEmp).toLowerCase().includes(q);
+        });
+
+        return (
+          '<div class="space-y-6">' +
+            '<!-- Admin Self Account Settings -->' +
+            '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100">' +
+              '<div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">' +
+                '<div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>' +
+                '<div><span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Admin Credentials</span><h2 class="text-lg font-extrabold text-slate-900">Edit Admin Name, Username &amp; Password</h2></div>' +
+              '</div>' +
+              '<form id="admin-self-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">' +
+                '<div><label class="block text-xs font-bold text-slate-700 mb-1">Admin Full Name *</label><input type="text" id="as-name" required value="' + esc(db.admin.name) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-semibold outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" /></div>' +
+                '<div><label class="block text-xs font-bold text-slate-700 mb-1">Designation *</label><input type="text" id="as-desig" required value="' + esc(db.admin.designation) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm font-medium outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" /></div>' +
+                '<div><label class="block text-xs font-bold text-slate-700 mb-1">Admin Username *</label><input type="text" id="as-username" required value="' + esc(db.admin.username) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-brand-600 outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" /></div>' +
+                '<div><label class="block text-xs font-bold text-slate-700 mb-1">Admin Password *</label><input type="text" id="as-password" required value="' + esc(db.admin.password) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 font-mono text-sm font-bold text-mint-600 outline-none focus:bg-white focus:ring-2 focus:ring-brand-500" /></div>' +
+                '<div class="sm:col-span-2 lg:col-span-4 flex justify-end">' +
+                  '<button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">Save Admin Credentials</button>' +
+                '</div>' +
+              '</form>' +
+            '</div>' +
+
+            '<!-- Manage All Teachers & Students -->' +
+            '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 space-y-5">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<div>' +
+                  '<h2 class="text-xl font-extrabold text-slate-900">Manage Teachers &amp; Students</h2>' +
+                  '<p class="text-xs text-slate-500">Edit Name, Username, Password, or permanently delete any Teacher or Student account.</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<div class="inline-flex bg-canvas p-1 rounded-xl border border-slate-200/70 text-xs font-bold">' +
+                    '<button type="button" data-action="filter-users" data-filter="all" class="px-3 py-1.5 rounded-lg cursor-pointer ' + (state.userFilter === 'all' ? 'bg-brand-500 text-white' : 'text-slate-600') + '">All</button>' +
+                    '<button type="button" data-action="filter-users" data-filter="teacher" class="px-3 py-1.5 rounded-lg cursor-pointer ' + (state.userFilter === 'teacher' ? 'bg-brand-500 text-white' : 'text-slate-600') + '">Teachers</button>' +
+                    '<button type="button" data-action="filter-users" data-filter="student" class="px-3 py-1.5 rounded-lg cursor-pointer ' + (state.userFilter === 'student' ? 'bg-brand-500 text-white' : 'text-slate-600') + '">Students</button>' +
+                  '</div>' +
+                  '<button type="button" data-action="open-add-user" data-role="teacher" class="px-3.5 py-2 rounded-xl bg-mint-500 hover:bg-mint-600 text-white text-xs font-bold cursor-pointer">+ Add Teacher</button>' +
+                  '<button type="button" data-action="open-add-user" data-role="student" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold cursor-pointer">+ Add Student</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left border-collapse text-sm">' +
+                  '<thead><tr class="border-b border-slate-100 text-[11px] font-bold uppercase text-slate-400">' +
+                    '<th class="py-3 pr-3">ID / Roll</th><th class="py-3 px-3">Full Name</th><th class="py-3 px-3">Role</th><th class="py-3 px-3">Class / Subject</th><th class="py-3 px-3">Username</th><th class="py-3 px-3">Password</th><th class="py-3 pl-3 text-right">Actions</th>' +
+                  '</tr></thead>' +
+                  '<tbody class="divide-y divide-slate-100">' +
+                    (filtered.length === 0
+                      ? '<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No users match your search.</td></tr>'
+                      : filtered.map(function (u) {
+                          const shown = Boolean(state.revealedPw[u.id]);
+                          return (
+                            '<tr class="hover:bg-canvas/50">' +
+                              '<td class="py-3.5 pr-3 font-mono text-xs font-bold text-slate-600">' + esc(u.rollOrEmp) + '</td>' +
+                              '<td class="py-3.5 px-3 font-bold text-slate-900">' + esc(u.name) + '</td>' +
+                              '<td class="py-3.5 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ' + (u.role === 'teacher' ? 'bg-indigo-50 text-indigo-600' : 'bg-brand-50 text-brand-600') + '">' + esc(u.role) + '</span></td>' +
+                              '<td class="py-3.5 px-3 text-xs font-semibold text-slate-600">' + esc(u.classOrSub) + '</td>' +
+                              '<td class="py-3.5 px-3 font-mono text-xs font-bold text-brand-600">' + esc(u.username) + '</td>' +
+                              '<td class="py-3.5 px-3">' +
+                                '<div class="inline-flex items-center gap-1.5">' +
+                                  '<span class="font-mono text-xs font-bold ' + (shown ? 'text-mint-600' : 'text-slate-400') + '">' + (shown ? esc(u.password) : '••••••••') + '</span>' +
+                                  '<button type="button" data-action="toggle-row-pw" data-id="' + esc(u.id) + '" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="' + (shown ? 'eye-off' : 'eye') + '" class="w-3.5 h-3.5"></i></button>' +
+                                '</div>' +
+                              '</td>' +
+                              '<td class="py-3.5 pl-3 text-right whitespace-nowrap space-x-1">' +
+                                '<button type="button" data-action="open-edit-user" data-role="' + esc(u.role) + '" data-id="' + esc(u.id) + '" class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold cursor-pointer">Edit</button>' +
+                                '<button type="button" data-action="copy-creds" data-text="SPD School (' + u.role.toUpperCase() + ') - Name: ' + esc(u.name) + ' | Username: ' + esc(u.username) + ' | Password: ' + esc(u.password) + '" class="px-2.5 py-1.5 rounded-xl bg-canvas hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"><i data-lucide="copy" class="w-3.5 h-3.5 inline"></i></button>' +
+                                '<button type="button" data-action="prompt-delete-user" data-role="' + esc(u.role) + '" data-id="' + esc(u.id) + '" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition cursor-pointer">Delete</button>' +
+                              '</td>' +
+                            '</tr>'
+                          );
+                        }).join('')) +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      // =====================================================================
+      // TEACHER VIEWS (ATTENDANCE & REPORT CARD PUBLISHER)
+      // =====================================================================
+      function renderTeacherDashboard(db) {
+        let publishedCount = 0;
+        db.students.forEach(function (s) {
+          Object.values(s.reportCards || {}).forEach(function (rc) {
+            if (rc && rc.published) publishedCount++;
+          });
+        });
+        return (
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-5">' +
+            '<div data-action="nav-tab" data-tab="attendance" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-brand-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center"><i data-lucide="clipboard-check" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Daily Register</p><p class="text-lg font-extrabold text-slate-900">Take Attendance →</p></div>' +
+            '</div>' +
+            '<div data-action="nav-tab" data-tab="reportcards" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-mint-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-mint-50 text-mint-500 flex items-center justify-center"><i data-lucide="file-pen-line" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Published Results</p><p class="text-lg font-extrabold text-slate-900">' + publishedCount + ' Published →</p></div>' +
+            '</div>' +
+            '<div data-action="nav-tab" data-tab="homework" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 hover:border-indigo-200 transition flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Total Students</p><p class="text-lg font-extrabold text-slate-900">' + db.students.length + ' Students</p></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid lg:grid-cols-12 gap-6">' +
+            '<div class="lg:col-span-7">' + renderAttendanceBarChart(db) + '</div>' +
+            '<div class="lg:col-span-5">' + renderCalendarWidget(db) + '</div>' +
+          '</div>' +
+          renderNoticeManager(db, false)
+        );
+      }
+
+      function renderTeacherAttendance(db) {
+        const classes = ['Class 10-A', 'Class 12-Science', 'Class 9-A'];
+        db.students.forEach(function (s) {
+          if (classes.indexOf(s.className) === -1) classes.push(s.className);
+        });
+        const list = db.students.filter(function (s) { return s.className === state.attClass; });
+        const displayList = list.length > 0 ? list : db.students;
+        displayList.forEach(function (s) {
+          if (!state.draftAtt[s.id]) state.draftAtt[s.id] = 'Present';
+        });
+
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 space-y-5">' +
+            '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">' +
+              '<div>' +
+                '<h2 class="text-xl font-extrabold text-slate-900">Daily Student Attendance Register</h2>' +
+                '<p class="text-xs text-slate-500">Mark Present, Absent, or Late and save to update Student Portals.</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2.5">' +
+                '<input type="date" id="att-date-input" value="' + esc(state.attDate) + '" class="px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-xs font-bold outline-none" />' +
+                '<select id="att-class-select" class="px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-xs font-bold outline-none">' +
+                  classes.map(function (c) {
+                    return '<option value="' + esc(c) + '"' + (c === state.attClass ? ' selected' : '') + '>' + esc(c) + '</option>';
+                  }).join('') +
+                '</select>' +
+                '<button type="button" data-action="mark-all-present" class="px-3.5 py-2 rounded-xl bg-mint-50 hover:bg-mint-100 text-mint-700 text-xs font-bold cursor-pointer">Mark All Present</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left border-collapse text-sm">' +
+                '<thead><tr class="border-b border-slate-100 text-[11px] font-bold uppercase text-slate-400">' +
+                  '<th class="py-3 pr-3">Roll</th><th class="py-3 px-3">Student Name</th><th class="py-3 px-3">Class</th><th class="py-3 px-3">Overall %</th><th class="py-3 pl-3 text-right">Status (' + esc(state.attDate) + ')</th>' +
+                '</tr></thead>' +
+                '<tbody class="divide-y divide-slate-100">' +
+                  displayList.map(function (s) {
+                    const st = state.draftAtt[s.id] || 'Present';
+                    return (
+                      '<tr class="hover:bg-canvas/50">' +
+                        '<td class="py-3 pr-3 font-mono text-xs font-bold text-slate-600">#' + esc(s.rollNo) + '</td>' +
+                        '<td class="py-3 px-3 font-bold text-slate-900">' + esc(s.name) + '</td>' +
+                        '<td class="py-3 px-3 text-xs font-semibold text-slate-600">' + esc(s.className) + '</td>' +
+                        '<td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-mint-50 text-mint-700 text-xs font-bold">' + s.attendancePct + '%</span></td>' +
+                        '<td class="py-3 pl-3 text-right">' +
+                          '<div class="inline-flex bg-canvas p-1 rounded-xl border border-slate-200/70 gap-1">' +
+                            ['Present', 'Absent', 'Late'].map(function (opt) {
+                              const active = st === opt;
+                              const c = opt === 'Present' ? 'bg-brand-500 text-white' : (opt === 'Absent' ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white');
+                              return '<button type="button" data-action="set-att-status" data-id="' + esc(s.id) + '" data-status="' + opt + '" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ' + (active ? c : 'text-slate-500 hover:text-slate-900') + '">' + opt + '</button>';
+                            }).join('') +
+                          '</div>' +
+                        '</td>' +
+                      '</tr>'
+                    );
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="flex justify-end pt-2">' +
+              '<button type="button" data-action="save-attendance" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-md cursor-pointer">Save Attendance Register</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderTeacherReportCardEditor(db) {
+        if (db.students.length === 0) {
+          return '<div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500">No students available.</div>';
+        }
+        if (!db.students.some(function (s) { return s.id === state.rcStudentId; })) {
+          state.rcStudentId = db.students[0].id;
+        }
+        const student = db.students.find(function (s) { return s.id === state.rcStudentId; });
+        const existingRc = (student.reportCards && student.reportCards[state.rcTerm]) ? student.reportCards[state.rcTerm] : null;
+        const subjects = existingRc ? existingRc.subjects : [
+          { name: 'English Core', theory: 0, practical: 0 },
+          { name: 'Hindi Course-A', theory: 0, practical: 0 },
+          { name: 'Mathematics', theory: 0, practical: 0 },
+          { name: 'Science', theory: 0, practical: 0 },
+          { name: 'Social Science', theory: 0, practical: 0 }
+        ];
+        const remarks = existingRc ? existingRc.remarks : 'Good academic progress. Keep working hard.';
+        const isPublished = Boolean(existingRc && existingRc.published);
+
+        let grand = 0;
+        subjects.forEach(function (sub) { grand += (Number(sub.theory) || 0) + (Number(sub.practical) || 0); });
+        const max = subjects.length * 100;
+        const pct = max > 0 ? ((grand / max) * 100).toFixed(1) : '0.0';
+
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 space-y-6">' +
+            '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">' +
+              '<div>' +
+                '<div class="flex flex-wrap items-center gap-2.5">' +
+                  '<h2 class="text-xl font-extrabold text-slate-900">Report Card &amp; Marks Editor</h2>' +
+                  (isPublished
+                    ? '<span class="px-3 py-1 rounded-full bg-mint-50 text-mint-700 text-xs font-bold">Published (' + esc(existingRc.publishedDate || 'Live') + ')</span>'
+                    : '<span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">Not Published Yet (Hidden from Student)</span>') +
+                '</div>' +
+                '<p class="text-xs text-slate-500 mt-1">New students have no report card visible until you enter marks and click <strong>Save &amp; Publish Report Card</strong>.</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2.5">' +
+                '<select id="rc-student-select" class="px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-xs font-bold outline-none">' +
+                  db.students.map(function (s) {
+                    return '<option value="' + esc(s.id) + '"' + (s.id === student.id ? ' selected' : '') + '>#' + esc(s.rollNo) + ' - ' + esc(s.name) + ' (' + esc(s.className) + ')</option>';
+                  }).join('') +
+                '</select>' +
+                '<select id="rc-term-select" class="px-3.5 py-2 rounded-xl bg-canvas border border-slate-200 text-xs font-bold outline-none">' +
+                  ['Unit Test-I', 'Half-Yearly', 'Annual Exam'].map(function (t) {
+                    return '<option value="' + t + '"' + (t === state.rcTerm ? ' selected' : '') + '>' + t + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+
+            '<form id="report-card-form" class="space-y-5">' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left border-collapse text-sm">' +
+                  '<thead><tr class="bg-canvas text-[11px] font-bold uppercase text-slate-500">' +
+                    '<th class="py-3 px-4 rounded-l-xl">Subject</th><th class="py-3 px-4 text-center">Theory (Max 80)</th><th class="py-3 px-4 text-center">Practical (Max 20)</th><th class="py-3 px-4 text-center">Total (100)</th><th class="py-3 px-4 text-right rounded-r-xl">Grade</th>' +
+                  '</tr></thead>' +
+                  '<tbody class="divide-y divide-slate-100">' +
+                    subjects.map(function (sub, i) {
+                      const tot = (Number(sub.theory) || 0) + (Number(sub.practical) || 0);
+                      const gr = calculateGrade(tot);
+                      return (
+                        '<tr>' +
+                          '<td class="py-3 px-4 font-bold text-slate-900">' + esc(sub.name) + '<input type="hidden" class="rc-sub-name" value="' + esc(sub.name) + '" /></td>' +
+                          '<td class="py-3 px-4 text-center"><input type="number" min="0" max="80" required value="' + sub.theory + '" data-idx="' + i + '" class="rc-inp rc-th w-20 text-center px-2.5 py-1.5 rounded-xl bg-canvas border border-slate-200 font-bold outline-none" /></td>' +
+                          '<td class="py-3 px-4 text-center"><input type="number" min="0" max="20" required value="' + sub.practical + '" data-idx="' + i + '" class="rc-inp rc-pr w-20 text-center px-2.5 py-1.5 rounded-xl bg-canvas border border-slate-200 font-bold outline-none" /></td>' +
+                          '<td id="rc-tot-' + i + '" class="py-3 px-4 text-center font-extrabold text-slate-900">' + tot + '</td>' +
+                          '<td class="py-3 px-4 text-right"><span id="rc-gr-' + i + '" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 text-xs font-extrabold">' + gr + '</span></td>' +
+                        '</tr>'
+                      );
+                    }).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+
+              '<div class="grid md:grid-cols-12 gap-4 items-center bg-canvas p-4 rounded-2xl">' +
+                '<div class="md:col-span-7">' +
+                  '<label class="block text-xs font-bold text-slate-700 mb-1">Teacher Remarks</label>' +
+                  '<input type="text" id="rc-remarks" value="' + esc(remarks) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none" />' +
+                '</div>' +
+                '<div class="md:col-span-5 flex items-center justify-around bg-white p-3 rounded-2xl border border-slate-100">' +
+                  '<div class="text-center"><p class="text-[10px] font-bold uppercase text-slate-400">Total</p><p id="rc-grand" class="text-base font-extrabold text-slate-900">' + grand + '/' + max + '</p></div>' +
+                  '<div class="text-center"><p class="text-[10px] font-bold uppercase text-slate-400">Percentage</p><p id="rc-pct" class="text-base font-extrabold text-mint-600">' + pct + '%</p></div>' +
+                  '<div class="text-center"><p class="text-[10px] font-bold uppercase text-slate-400">Grade</p><p id="rc-grade" class="text-base font-extrabold text-brand-600">' + calculateGrade(Number(pct)) + '</p></div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="flex flex-wrap justify-end gap-2.5">' +
+                (isPublished
+                  ? '<button type="button" data-action="unpublish-rc" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs sm:text-sm font-bold cursor-pointer">Unpublish Result</button>'
+                  : '') +
+                '<button type="submit" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-md cursor-pointer">Save &amp; Publish Report Card</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>'
+        );
+      }
+
+      function renderHomeworkView(db, canPost) {
+        return (
+          '<div class="grid lg:grid-cols-12 gap-6">' +
+            (canPost
+              ? '<div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-xs border border-slate-100">' +
+                  '<h3 class="text-lg font-extrabold text-slate-900 mb-4">Assign Class Homework</h3>' +
+                  '<form id="homework-form" class="space-y-3.5">' +
+                    '<div><label class="block text-xs font-bold text-slate-700 mb-1">Class *</label><input type="text" id="hw-class" value="Class 10-A" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none" /></div>' +
+                    '<div><label class="block text-xs font-bold text-slate-700 mb-1">Subject *</label><input type="text" id="hw-subject" placeholder="e.g. Science" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none" /></div>' +
+                    '<div><label class="block text-xs font-bold text-slate-700 mb-1">Homework Details *</label><input type="text" id="hw-title" placeholder="e.g. Solve NCERT Ex 5.2" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none" /></div>' +
+                    '<div><label class="block text-xs font-bold text-slate-700 mb-1">Due Date *</label><input type="text" id="hw-due" value="16 Dec 2026" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm outline-none" /></div>' +
+                    '<button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold cursor-pointer">Publish Homework</button>' +
+                  '</form>' +
+                '</div>'
+              : '') +
+            '<div class="' + (canPost ? 'lg:col-span-7' : 'lg:col-span-12') + ' bg-white rounded-3xl p-6 shadow-xs border border-slate-100">' +
+              '<h3 class="text-lg font-extrabold text-slate-900 mb-4">Active Homework Assignments</h3>' +
+              '<div class="space-y-3">' +
+                db.homework.map(function (h) {
+                  return (
+                    '<div class="p-4 rounded-2xl bg-canvas border border-slate-100">' +
+                      '<span class="text-[11px] font-bold uppercase text-brand-600">' + esc(h.subject) + ' • ' + esc(h.className) + '</span>' +
+                      '<p class="font-bold text-sm text-slate-900 mt-0.5">' + esc(h.title) + '</p>' +
+                      '<p class="text-xs text-slate-500 mt-1">Teacher: ' + esc(h.teacher) + ' • Due: ' + esc(h.dueDate) + '</p>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      // =====================================================================
+      // STUDENT VIEWS
+      // =====================================================================
+      function renderStudentDashboard(db, student) {
+        const rc = (student.reportCards && student.reportCards[state.studentTerm]) ? student.reportCards[state.studentTerm] : null;
+        const isPub = Boolean(rc && rc.published);
+        let pctText = 'Awaited';
+        if (isPub) {
+          let tot = 0;
+          rc.subjects.forEach(function (sub) { tot += (Number(sub.theory) || 0) + (Number(sub.practical) || 0); });
+          const max = rc.subjects.length * 100;
+          const pct = max > 0 ? ((tot / max) * 100).toFixed(1) : '0.0';
+          pctText = pct + '% (' + calculateGrade(Number(pct)) + ')';
+        }
+
+        return (
+          '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">' +
+            '<div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center"><i data-lucide="id-card" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Roll Number</p><p class="text-2xl font-extrabold text-slate-900">#' + esc(student.rollNo) + '</p></div>' +
+            '</div>' +
+            '<div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-mint-50 text-mint-500 flex items-center justify-center"><i data-lucide="calendar-check" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Attendance</p><p class="text-2xl font-extrabold text-mint-600">' + student.attendancePct + '%</p></div>' +
+            '</div>' +
+            '<div data-action="nav-tab" data-tab="reportcards" class="cursor-pointer bg-white rounded-3xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center"><i data-lucide="award" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Result (' + esc(state.studentTerm) + ')</p><p class="text-base font-extrabold ' + (isPub ? 'text-slate-900' : 'text-amber-600') + '">' + esc(pctText) + '</p></div>' +
+            '</div>' +
+            '<div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">' +
+              '<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center"><i data-lucide="wallet" class="w-6 h-6"></i></div>' +
+              '<div><p class="text-xs font-semibold text-slate-400">Fee Status</p><p class="text-xl font-extrabold ' + (student.feeStatus === 'Paid' ? 'text-mint-600' : 'text-rose-600') + '">' + esc(student.feeStatus) + '</p></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid lg:grid-cols-12 gap-6">' +
+            '<div class="lg:col-span-8">' + renderStudentReportCardView(db, student) + '</div>' +
+            '<div class="lg:col-span-4">' + renderCalendarWidget(db) + '</div>' +
+          '</div>' +
+          renderNoticeManager(db, false)
+        );
+      }
+
+      function renderStudentReportCardView(db, student) {
+        const rc = (student.reportCards && student.reportCards[state.studentTerm]) ? student.reportCards[state.studentTerm] : null;
+        const isPub = Boolean(rc && rc.published);
+
+        let bodyHtml = '';
+        if (isPub) {
+          let tot = 0;
+          rc.subjects.forEach(function (sub) { tot += (Number(sub.theory) || 0) + (Number(sub.practical) || 0); });
+          const max = rc.subjects.length * 100;
+          const pct = max > 0 ? ((tot / max) * 100).toFixed(1) : '0.0';
+          const pass = rc.subjects.every(function (sub) { return ((Number(sub.theory) || 0) + (Number(sub.practical) || 0)) >= 33; });
+
+          bodyHtml =
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left border-collapse text-sm">' +
+                '<thead><tr class="bg-canvas text-[11px] font-bold uppercase text-slate-500">' +
+                  '<th class="py-3 px-4 rounded-l-xl">Subject</th><th class="py-3 px-3 text-center">Theory</th><th class="py-3 px-3 text-center">Practical</th><th class="py-3 px-3 text-center">Total (100)</th><th class="py-3 px-4 text-right rounded-r-xl">Grade</th>' +
+                '</tr></thead>' +
+                '<tbody class="divide-y divide-slate-100">' +
+                  rc.subjects.map(function (sub) {
+                    const sTot = (Number(sub.theory) || 0) + (Number(sub.practical) || 0);
+                    return (
+                      '<tr>' +
+                        '<td class="py-3 px-4 font-bold text-slate-900">' + esc(sub.name) + '</td>' +
+                        '<td class="py-3 px-3 text-center text-slate-600">' + sub.theory + '</td>' +
+                        '<td class="py-3 px-3 text-center text-slate-600">' + sub.practical + '</td>' +
+                        '<td class="py-3 px-3 text-center font-extrabold text-slate-900">' + sTot + '</td>' +
+                        '<td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-600 text-xs font-extrabold">' + calculateGrade(sTot) + '</span></td>' +
+                      '</tr>'
+                    );
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="p-4 rounded-2xl bg-canvas flex flex-wrap items-center justify-between gap-3 text-xs">' +
+              '<div><p class="text-slate-700"><strong>Teacher Remarks:</strong> ' + esc(rc.remarks) + '</p><p class="text-slate-400 mt-0.5">Aggregate: ' + tot + '/' + max + ' (' + pct + '%) • Grade: ' + calculateGrade(Number(pct)) + '</p></div>' +
+              '<span class="px-3.5 py-1.5 rounded-full font-extrabold ' + (pass ? 'bg-mint-100 text-mint-700' : 'bg-rose-100 text-rose-700') + '">RESULT: ' + (pass ? 'PASS' : 'COMPARTMENT') + '</span>' +
+            '</div>';
+        } else {
+          bodyHtml =
+            '<div class="rounded-2xl bg-canvas border-2 border-dashed border-slate-200 p-8 text-center space-y-2">' +
+              '<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto"><i data-lucide="clock" class="w-6 h-6"></i></div>' +
+              '<span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase">Result Awaited</span>' +
+              '<h3 class="text-lg font-extrabold text-slate-900">Report Card Not Published Yet</h3>' +
+              '<p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Your marksheet for <strong>' + esc(state.studentTerm) + '</strong> has not been published by your teacher yet. Once published, your official CBSE marksheet will appear here.</p>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100 space-y-5">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div><h2 class="text-lg font-extrabold text-slate-900">Official CBSE Report Card</h2><p class="text-xs text-slate-500">' + esc(student.name) + ' • ' + esc(student.className) + ' • Roll #' + esc(student.rollNo) + '</p></div>' +
+              '<div class="flex items-center gap-2 no-print">' +
+                '<select id="student-term-select" class="px-3 py-1.5 rounded-xl bg-canvas border border-slate-200 text-xs font-bold outline-none">' +
+                  ['Unit Test-I', 'Half-Yearly', 'Annual Exam'].map(function (t) {
+                    return '<option value="' + t + '"' + (t === state.studentTerm ? ' selected' : '') + '>' + t + '</option>';
+                  }).join('') +
+                '</select>' +
+                (isPub ? '<button type="button" data-action="print-page" class="px-3.5 py-1.5 rounded-xl bg-brand-500 text-white text-xs font-bold cursor-pointer">Print</button>' : '') +
+              '</div>' +
+            '</div>' +
+            bodyHtml +
+          '</div>'
+        );
+      }
+
+      function renderStudentAcademicsView(db, student) {
+        return (
+          '<div class="space-y-6">' +
+            '<div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-100">' +
+              '<h3 class="text-lg font-extrabold text-slate-900 mb-4">Weekly Class Timetable (' + esc(student.className) + ')</h3>' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left border-collapse text-sm">' +
+                  '<thead><tr class="bg-canvas text-[11px] font-bold uppercase text-slate-500">' +
+                    '<th class="py-3 px-4 rounded-l-xl">Period</th><th class="py-3 px-4">Mon</th><th class="py-3 px-4">Tue</th><th class="py-3 px-4">Wed</th><th class="py-3 px-4">Thu</th><th class="py-3 px-4 rounded-r-xl">Fri</th>' +
+                  '</tr></thead>' +
+                  '<tbody class="divide-y divide-slate-100">' +
+                    db.timetable.map(function (r) {
+                      return '<tr><td class="py-3 px-4 font-bold text-brand-600 text-xs">' + esc(r.period) + '</td><td class="py-3 px-4">' + esc(r.mon) + '</td><td class="py-3 px-4">' + esc(r.tue) + '</td><td class="py-3 px-4">' + esc(r.wed) + '</td><td class="py-3 px-4">' + esc(r.thu) + '</td><td class="py-3 px-4">' + esc(r.fri) + '</td></tr>';
+                    }).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+            renderHomeworkView(db, false) +
+          '</div>'
+        );
+      }
+
+      // =====================================================================
+      // GLOBAL EVENT DELEGATION (RELIABLE ON EVERY CLICK & FORM)
+      // =====================================================================
+      document.body.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-action]');
+        if (!trigger) return;
+
+        const action = trigger.getAttribute('data-action');
+        const db = SafeStore.load();
+
+        if (action === 'open-login') {
+          openLoginModal(trigger.getAttribute('data-role') || 'admin');
+        } else if (action === 'close-login') {
+          closeLoginModal();
+        } else if (action === 'switch-login-role') {
+          switchLoginRole(trigger.getAttribute('data-role'));
+        } else if (action === 'toggle-login-pw') {
+          const inp = document.getElementById('login-password');
+          if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        } else if (action === 'toggle-mobile-nav') {
+          document.getElementById('mobile-nav').classList.toggle('hidden');
+        } else if (action === 'close-mobile-nav') {
+          document.getElementById('mobile-nav').classList.add('hidden');
+        } else if (action === 'open-erp-sidebar') {
+          document.getElementById('erp-sidebar').classList.remove('-translate-x-full');
+          document.getElementById('erp-sidebar-backdrop').classList.remove('hidden');
+        } else if (action === 'close-erp-sidebar') {
+          document.getElementById('erp-sidebar').classList.add('-translate-x-full');
+          document.getElementById('erp-sidebar-backdrop').classList.add('hidden');
+        } else if (action === 'back-to-website') {
+          document.getElementById('erp-view').classList.add('hidden');
+          document.getElementById('public-view').classList.remove('hidden');
+          renderPublicNotices();
+        } else if (action === 'logout') {
+          state.session = null;
+          document.getElementById('erp-view').classList.add('hidden');
+          document.getElementById('public-view').classList.remove('hidden');
+          renderPublicNotices();
+          showToast('Logged out securely.', 'info');
+        } else if (action === 'nav-tab') {
+          state.activeTab = trigger.getAttribute('data-tab') || 'dashboard';
+          document.getElementById('erp-sidebar').classList.add('-translate-x-full');
+          document.getElementById('erp-sidebar-backdrop').classList.add('hidden');
+          renderErpApp();
+        } else if (action === 'select-cal-day') {
+          state.selectedCalDay = Number(trigger.getAttribute('data-day')) || 1;
+          renderErpApp();
+        } else if (action === 'filter-users') {
+          state.userFilter = trigger.getAttribute('data-filter') || 'all';
+          renderErpApp();
+        } else if (action === 'toggle-row-pw') {
+          const id = trigger.getAttribute('data-id');
+          state.revealedPw[id] = !state.revealedPw[id];
+          renderErpApp();
+        } else if (action === 'copy-creds') {
+          copyText(trigger.getAttribute('data-text') || '');
+        } else if (action === 'open-allot-modal') {
+          const appId = trigger.getAttribute('data-id');
+          const app = db.admissions.find(function (a) { return a.id === appId; });
+          if (!app) return;
+          const nextRoll = String(101 + db.students.length);
+          const first = app.studentName.toLowerCase().replace(/[^a-z0-9]/g, ' ').trim().split(/\s+/)[0] || 'student';
+          document.getElementById('allot-app-id').value = app.id;
+          document.getElementById('allot-name').value = app.studentName;
+          document.getElementById('allot-roll').value = nextRoll;
+          document.getElementById('allot-class').value = app.className;
+          document.getElementById('allot-gender').value = app.gender || 'Boy';
+          document.getElementById('allot-username').value = first + '.' + nextRoll;
+          document.getElementById('allot-password').value = 'Stud@' + nextRoll;
+          document.getElementById('allot-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'close-allot-modal') {
+          document.getElementById('allot-modal').classList.add('hidden');
+        } else if (action === 'open-add-user') {
+          const role = trigger.getAttribute('data-role') || 'student';
+          document.getElementById('user-modal-title').textContent = role === 'teacher' ? 'Add New Teacher Account' : 'Add New Student Account';
+          document.getElementById('um-mode').value = 'add';
+          document.getElementById('um-id').value = '';
+          document.getElementById('um-role').value = role;
+          document.getElementById('um-name').value = '';
+          document.getElementById('um-username').value = '';
+          document.getElementById('um-password').value = '';
+          document.getElementById('um-class').value = role === 'teacher' ? 'Class 10-A (English)' : 'Class 10-A';
+          document.getElementById('um-roll').value = role === 'teacher' ? 'EMP-' + (101 + db.teachers.length) : String(101 + db.students.length);
+          document.getElementById('um-gender').value = 'Boy';
+          document.getElementById('user-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'open-edit-user') {
+          const role = trigger.getAttribute('data-role');
+          const id = trigger.getAttribute('data-id');
+          const u = role === 'teacher'
+            ? db.teachers.find(function (t) { return t.id === id; })
+            : db.students.find(function (s) { return s.id === id; });
+          if (!u) return;
+          document.getElementById('user-modal-title').textContent = 'Edit ' + role.toUpperCase() + ' Account';
+          document.getElementById('um-mode').value = 'edit';
+          document.getElementById('um-id').value = u.id;
+          document.getElementById('um-role').value = role;
+          document.getElementById('um-name').value = u.name;
+          document.getElementById('um-username').value = u.username;
+          document.getElementById('um-password').value = u.password;
+          document.getElementById('um-class').value = role === 'teacher' ? u.subject : u.className;
+          document.getElementById('um-roll').value = role === 'teacher' ? u.empId : u.rollNo;
+          document.getElementById('um-gender').value = u.gender || 'Boy';
+          document.getElementById('user-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'close-user-modal') {
+          document.getElementById('user-modal').classList.add('hidden');
+        } else if (action === 'prompt-delete-user') {
+          const role = trigger.getAttribute('data-role');
+          const id = trigger.getAttribute('data-id');
+          const u = role === 'teacher'
+            ? db.teachers.find(function (t) { return t.id === id; })
+            : db.students.find(function (s) { return s.id === id; });
+          if (!u) return;
+          state.pendingDelete = { type: 'user', role: role, id: id };
+          document.getElementById('del-title').textContent = 'Delete ' + (role === 'teacher' ? 'Teacher' : 'Student') + ' Account?';
+          document.getElementById('del-message').innerHTML = 'Are you sure you want to permanently delete <strong>' + esc(u.name) + '</strong> (Username: <code>' + esc(u.username) + '</code>)? All linked records and credentials will be permanently removed.';
+          document.getElementById('delete-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'prompt-delete-admission') {
+          const id = trigger.getAttribute('data-id');
+          const app = db.admissions.find(function (a) { return a.id === id; });
+          if (!app) return;
+          state.pendingDelete = { type: 'admission', id: id };
+          document.getElementById('del-title').textContent = 'Delete Admission Application?';
+          document.getElementById('del-message').innerHTML = 'Permanently delete admission record for <strong>' + esc(app.studentName) + '</strong> (' + esc(app.id) + ')?';
+          document.getElementById('delete-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'close-delete-modal') {
+          state.pendingDelete = null;
+          document.getElementById('delete-modal').classList.add('hidden');
+        } else if (action === 'confirm-delete') {
+          if (!state.pendingDelete) return;
+          if (state.pendingDelete.type === 'user') {
+            if (state.pendingDelete.role === 'teacher') {
+              db.teachers = db.teachers.filter(function (t) { return t.id !== state.pendingDelete.id; });
+            } else {
+              db.students = db.students.filter(function (s) { return s.id !== state.pendingDelete.id; });
+              delete state.draftAtt[state.pendingDelete.id];
+            }
+            SafeStore.save(db);
+            showToast('Account permanently deleted.', 'info');
+          } else if (state.pendingDelete.type === 'admission') {
+            db.admissions = db.admissions.filter(function (a) { return a.id !== state.pendingDelete.id; });
+            SafeStore.save(db);
+            showToast('Admission record deleted.', 'info');
+          }
+          state.pendingDelete = null;
+          document.getElementById('delete-modal').classList.add('hidden');
+          renderErpApp();
+        } else if (action === 'open-notice-modal') {
+          document.getElementById('notice-modal').classList.remove('hidden');
+          refreshIcons();
+        } else if (action === 'close-notice-modal') {
+          document.getElementById('notice-modal').classList.add('hidden');
+        } else if (action === 'delete-notice') {
+          const nId = trigger.getAttribute('data-id');
+          db.notices = db.notices.filter(function (n) { return n.id !== nId; });
+          SafeStore.save(db);
+          renderPublicNotices();
+          renderErpApp();
+          showToast('Notice deleted.', 'info');
+        } else if (action === 'set-att-status') {
+          const sId = trigger.getAttribute('data-id');
+          const st = trigger.getAttribute('data-status');
+          state.draftAtt[sId] = st;
+          renderErpApp();
+        } else if (action === 'mark-all-present') {
+          db.students.forEach(function (s) { state.draftAtt[s.id] = 'Present'; });
+          renderErpApp();
+          showToast('All students marked Present.', 'info');
+        } else if (action === 'save-attendance') {
+          db.students.forEach(function (s) {
+            if (state.draftAtt[s.id]) {
+              const status = state.draftAtt[s.id];
+              s.attendanceLog = s.attendanceLog || [];
+              s.attendanceLog.unshift({ date: state.attDate, status: status });
+              if (status === 'Present' || status === 'Late') {
+                s.attendancePct = Math.min(100, s.attendancePct + 1);
+              } else {
+                s.attendancePct = Math.max(50, s.attendancePct - 1);
+              }
+            }
+          });
+          SafeStore.save(db);
+          renderErpApp();
+          showToast('Attendance saved for ' + state.attClass + ' (' + state.attDate + ')!', 'success');
+        } else if (action === 'unpublish-rc') {
+          const st = db.students.find(function (s) { return s.id === state.rcStudentId; });
+          if (st && st.reportCards && st.reportCards[state.rcTerm]) {
+            st.reportCards[state.rcTerm].published = false;
+            SafeStore.save(db);
+            renderErpApp();
+            showToast('Result unpublished from Student Portal.', 'info');
+          }
+        } else if (action === 'print-page') {
+          window.print();
+        }
+      });
+
+      // Delegated Change & Input Events
+      document.body.addEventListener('change', function (e) {
+        const id = e.target.id;
+        if (id === 'chart-week-select') {
+          state.attChartWeek = e.target.value;
+          renderErpApp();
+        } else if (id === 'chart-class-select') {
+          state.attChartClass = e.target.value;
+          renderErpApp();
+        } else if (id === 'att-date-input') {
+          state.attDate = e.target.value;
+          renderErpApp();
+        } else if (id === 'att-class-select') {
+          state.attClass = e.target.value;
+          renderErpApp();
+        } else if (id === 'rc-student-select') {
+          state.rcStudentId = e.target.value;
+          renderErpApp();
+        } else if (id === 'rc-term-select') {
+          state.rcTerm = e.target.value;
+          renderErpApp();
+        } else if (id === 'student-term-select') {
+          state.studentTerm = e.target.value;
+          renderErpApp();
+        }
+      });
+
+      document.body.addEventListener('input', function (e) {
+        if (e.target.id === 'erp-global-search') {
+          state.searchQuery = (e.target.value || '').trim().toLowerCase();
+          if (state.session && state.session.role === 'admin' && state.searchQuery && state.activeTab === 'dashboard') {
+            state.activeTab = 'users';
+          }
+          renderErpApp();
+        } else if (e.target.classList.contains('rc-inp')) {
+          const thInputs = document.querySelectorAll('.rc-th');
+          const prInputs = document.querySelectorAll('.rc-pr');
+          let grand = 0;
+          thInputs.forEach(function (th, i) {
+            const tot = Math.max(0, Number(th.value) || 0) + Math.max(0, Number(prInputs[i].value) || 0);
+            grand += tot;
+            const totEl = document.getElementById('rc-tot-' + i);
+            const grEl = document.getElementById('rc-gr-' + i);
+            if (totEl) totEl.textContent = String(tot);
+            if (grEl) grEl.textContent = calculateGrade(tot);
+          });
+          const max = thInputs.length * 100;
+          const pct = max > 0 ? ((grand / max) * 100).toFixed(1) : '0.0';
+          const gEl = document.getElementById('rc-grand');
+          const pEl = document.getElementById('rc-pct');
+          const grdEl = document.getElementById('rc-grade');
+          if (gEl) gEl.textContent = grand + '/' + max;
+          if (pEl) pEl.textContent = pct + '%';
+          if (grdEl) grdEl.textContent = calculateGrade(Number(pct));
+        }
+      });
+
+      // Delegated Form Submissions
+      document.body.addEventListener('submit', function (e) {
+        const formId = e.target.id;
+        const db = SafeStore.load();
+
+        if (formId === 'login-form') {
+          handleLoginSubmit(e);
+        } else if (formId === 'public-admission-form') {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const newId = 'APP-2026-' + String(db.admissions.length + 1).padStart(2, '0');
+          db.admissions.unshift({
+            id: newId,
+            studentName: String(fd.get('studentName') || '').trim(),
+            gender: String(fd.get('gender') || 'Boy'),
+            className: String(fd.get('className') || 'Class 10-A'),
+            parentName: String(fd.get('parentName') || '').trim(),
+            phone: String(fd.get('phone') || '').trim(),
+            previousSchool: String(fd.get('previousSchool') || '').trim(),
+            date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+            status: 'Pending'
+          });
+          SafeStore.save(db);
+          e.target.reset();
+          const rec = document.getElementById('admission-receipt');
+          if (rec) {
+            rec.classList.remove('hidden');
+            rec.innerHTML = '<strong>Application Submitted (' + esc(newId) + ')!</strong> Once the Admin office reviews and approves your application, your Student Username &amp; Password will be allotted.';
+          }
+          showToast('Admission application ' + newId + ' submitted!', 'success');
+        } else if (formId === 'allot-form') {
+          e.preventDefault();
+          const appId = document.getElementById('allot-app-id').value;
+          const app = db.admissions.find(function (a) { return a.id === appId; });
+          if (!app) return;
+          const name = document.getElementById('allot-name').value.trim();
+          const rollNo = document.getElementById('allot-roll').value.trim();
+          const className = document.getElementById('allot-class').value.trim();
+          const gender = document.getElementById('allot-gender').value;
+          const username = document.getElementById('allot-username').value.trim();
+          const password = document.getElementById('allot-password').value.trim();
+
+          if (db.students.some(function (s) { return s.username.toLowerCase() === username.toLowerCase(); })) {
+            showToast('Username already exists. Please choose another.', 'error');
+            return;
+          }
+
+          app.status = 'Approved';
+          app.allotted = { rollNo: rollNo, username: username, password: password };
+
+          // Create Student with NO published report card by default
+          db.students.push({
+            id: 'STU-' + Date.now(),
+            rollNo: rollNo,
+            name: name,
+            username: username,
+            password: password,
+            className: className,
+            gender: gender,
+            attendancePct: 100,
+            feeStatus: 'Paid',
+            feeAmount: 18500,
+            attendanceLog: [],
+            reportCards: {}
+          });
+
+          SafeStore.save(db);
+          document.getElementById('allot-modal').classList.add('hidden');
+          renderErpApp();
+          showToast('Student account activated (' + username + ')!', 'success');
+        } else if (formId === 'admin-self-form') {
+          e.preventDefault();
+          db.admin.name = document.getElementById('as-name').value.trim();
+          db.admin.designation = document.getElementById('as-desig').value.trim();
+          db.admin.username = document.getElementById('as-username').value.trim();
+          db.admin.password = document.getElementById('as-password').value;
+          SafeStore.save(db);
+          renderErpApp();
+          showToast('Admin Name, Username & Password updated!', 'success');
+        } else if (formId === 'user-modal-form') {
+          e.preventDefault();
+          const mode = document.getElementById('um-mode').value;
+          const id = document.getElementById('um-id').value;
+          const role = document.getElementById('um-role').value;
+          const name = document.getElementById('um-name').value.trim();
+          const username = document.getElementById('um-username').value.trim();
+          const password = document.getElementById('um-password').value;
+          const classOrSub = document.getElementById('um-class').value.trim();
+          const rollOrEmp = document.getElementById('um-roll').value.trim();
+          const gender = document.getElementById('um-gender').value;
+
+          if (mode === 'add') {
+            if (role === 'teacher') {
+              db.teachers.push({
+                id: 'TCH-' + Date.now(), empId: rollOrEmp, name: name, username: username,
+                password: password, subject: classOrSub, gender: gender
+              });
+            } else {
+              db.students.push({
+                id: 'STU-' + Date.now(), rollNo: rollOrEmp, name: name, username: username,
+                password: password, className: classOrSub, gender: gender,
+                attendancePct: 100, feeStatus: 'Paid', feeAmount: 18500, attendanceLog: [], reportCards: {}
+              });
+            }
+            showToast('New ' + role + ' account created!', 'success');
+          } else {
+            if (role === 'teacher') {
+              const t = db.teachers.find(function (item) { return item.id === id; });
+              if (t) {
+                t.name = name; t.username = username; t.password = password; t.subject = classOrSub; t.empId = rollOrEmp; t.gender = gender;
+              }
+            } else {
+              const s = db.students.find(function (item) { return item.id === id; });
+              if (s) {
+                s.name = name; s.username = username; s.password = password; s.className = classOrSub; s.rollNo = rollOrEmp; s.gender = gender;
+              }
+            }
+            showToast('Updated ' + name + ' successfully!', 'success');
+          }
+
+          SafeStore.save(db);
+          document.getElementById('user-modal').classList.add('hidden');
+          renderErpApp();
+        } else if (formId === 'notice-modal-form') {
+          e.preventDefault();
+          db.notices.unshift({
+            id: 'NTC-' + Date.now(),
+            title: document.getElementById('nm-title').value.trim(),
+            category: document.getElementById('nm-category').value,
+            date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+            views: '100',
+            body: document.getElementById('nm-body').value.trim()
+          });
+          SafeStore.save(db);
+          e.target.reset();
+          document.getElementById('notice-modal').classList.add('hidden');
+          renderPublicNotices();
+          renderErpApp();
+          showToast('Notice published live!', 'success');
+        } else if (formId === 'report-card-form') {
+          e.preventDefault();
+          const st = db.students.find(function (s) { return s.id === state.rcStudentId; });
+          if (!st) return;
+          const names = document.querySelectorAll('.rc-sub-name');
+          const ths = document.querySelectorAll('.rc-th');
+          const prs = document.querySelectorAll('.rc-pr');
+          const subjects = [];
+          names.forEach(function (el, i) {
+            subjects.push({
+              name: el.value,
+              theory: Math.max(0, Number(ths[i].value) || 0),
+              practical: Math.max(0, Number(prs[i].value) || 0)
+            });
+          });
+          st.reportCards = st.reportCards || {};
+          st.reportCards[state.rcTerm] = {
+            published: true,
+            publishedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+            remarks: document.getElementById('rc-remarks').value.trim() || 'Good performance.',
+            subjects: subjects
+          };
+          SafeStore.save(db);
+          state.studentTerm = state.rcTerm;
+          renderErpApp();
+          showToast('Report Card (' + state.rcTerm + ') published to Student Portal!', 'success');
+        } else if (formId === 'homework-form') {
+          e.preventDefault();
+          const teacher = getCurrentUser(db);
+          db.homework.unshift({
+            id: 'HW-' + Date.now(),
+            className: document.getElementById('hw-class').value.trim(),
+            subject: document.getElementById('hw-subject').value.trim(),
+            title: document.getElementById('hw-title').value.trim(),
+            dueDate: document.getElementById('hw-due').value.trim(),
+            teacher: teacher ? teacher.name : 'Faculty'
+          });
+          SafeStore.save(db);
+          e.target.reset();
+          renderErpApp();
+          showToast('Homework published!', 'success');
+        }
+      });
+
+      // Boot Application
+      renderPublicNotices();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
+```
